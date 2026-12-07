@@ -232,8 +232,7 @@ const DATA = {
    "name": "Outed",
    "hero": "Dorinthea",
    "depicts": [
-    "Hero",
-    "Character"
+    "Hero"
    ],
    "event": "World Championship Paris 2026",
    "how": "World Championship competitor",
@@ -344,7 +343,9 @@ const DATA = {
    "section": "T3",
    "name": "Stonewall Gauntlet",
    "hero": "",
-   "depicts": [],
+   "depicts": [
+    "Equipment"
+   ],
    "event": "National Championship 2024",
    "how": "National Championship top",
    "released": "2024-06",
@@ -791,8 +792,8 @@ const DATA = {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mats = DATA.mats, secs = DATA.sections;
 const state = {filter: 'all', subj: 'any', q: '', sort: 'default'};
-const SUBJECTS = [['Hero', 'Heroes'], ['Character', 'Characters'], ['Weapon', 'Weapons'], ['Gem', 'Gems'], ['Landscape', 'Landscapes']];
-const SUBJ_TAG = {Character: 'Characters', Weapon: 'Weapon', Gem: 'Gem', Landscape: 'Landscape'};
+const SUBJECTS = [['Hero', 'Heroes'], ['Character', 'Characters'], ['Weapon', 'Weapons & equipment'], ['Gem', 'Gems'], ['Landscape', 'Landscapes']];
+const SUBJ_TAG = {Character: 'Characters', Weapon: 'Weapon', Equipment: 'Equipment', Gem: 'Gem', Landscape: 'Landscape'};
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt = d => { const [y, mo] = String(d || '').split('-'); return mo ? `${MONTHS[+mo - 1]} ${y}` : (y || ''); };
 let shown = [];
@@ -800,7 +801,9 @@ if (CONTACT) { const c = document.getElementById('contact'); c.textContent = CON
 const avail = mats.filter(m => !m.sold);
 document.getElementById('foot').textContent = `${avail.reduce((a, m) => a + m.qty, 0)} playmats available. Photos show the actual mats for sale.`;
 
-const scount = id => mats.filter(m => id === 'any' || (m.depicts || []).includes(id)).length;
+const GROUP = {Weapon: ['Weapon', 'Equipment']};
+const has = (m, id) => (GROUP[id] || [id]).some(x => (m.depicts || []).includes(x));
+const scount = id => mats.filter(m => id === 'any' || has(m, id)).length;
 document.getElementById('subj').innerHTML = [['any', 'All'], ...SUBJECTS].filter(([id]) => scount(id)).map(([id, label]) =>
   `<button class="chip" data-s="${esc(id)}" aria-pressed="${id === 'any'}">${esc(label)}<span class="n">${scount(id)}</span></button>`).join('');
 
@@ -820,7 +823,7 @@ function card(m, i) {
 function render() {
   const q = state.q.trim().toLowerCase();
   let list = mats.filter(m => state.filter === 'all' || m.section === state.filter)
-    .filter(m => state.subj === 'any' || (m.depicts || []).includes(state.subj))
+    .filter(m => state.subj === 'any' || has(m, state.subj))
     .filter(m => !q || [m.name, m.hero, m.event, m.how, fmt(m.released), ...(m.depicts || [])].join(' ').toLowerCase().includes(q));
   const [k, dir] = state.sort.split('-');
   // Default view: grouped by section, newest first within each section.
