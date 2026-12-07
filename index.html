@@ -36,6 +36,7 @@ h1 span{color:var(--gold)}
 .chip:hover{border-color:var(--gold)}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red2)}
 .chip .n{opacity:.7;margin-left:4px}
+.chips .lbl{flex:0 0 auto;align-self:center;color:var(--muted);font-size:13px;margin-right:2px}
 .tools{display:flex;gap:8px;flex:1 1 300px;justify-content:flex-end}
 .tools input,.tools select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:16px Inter,sans-serif;min-height:40px}
 .tools input{flex:1;min-width:120px}
@@ -86,7 +87,7 @@ dialog::backdrop{background:rgba(8,6,5,.92)}
 </header>
 <div class="bar">
   <div class="wrap">
-    <div class="chips" id="chips" role="toolbar" aria-label="Filter by type"></div>
+    <div class="chips" id="subj" role="toolbar" aria-label="Filter by what the mat shows"></div>
     <div class="tools">
       <input id="q" type="search" placeholder="Search name, hero, event" aria-label="Search playmats">
       <select id="sort" aria-label="Sort">
@@ -150,6 +151,9 @@ const DATA = {
    "section": "T4",
    "name": "World of Rathe (map)",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "World Championship San Jose 2022",
    "how": "World Championship competitor",
    "released": "2022-11",
@@ -163,6 +167,9 @@ const DATA = {
    "section": "T4",
    "name": "Viserai",
    "hero": "Viserai",
+   "depicts": [
+    "Hero"
+   ],
    "event": "World Championship San Jose 2022",
    "how": "Artist booth (Wisnu Tan)",
    "released": "2022-11",
@@ -176,6 +183,9 @@ const DATA = {
    "section": "T4",
    "name": "Library of Solana",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "World Championship Barcelona 2023",
    "how": "World Championship competitor",
    "released": "2023-11",
@@ -189,6 +199,9 @@ const DATA = {
    "section": "T4",
    "name": "Mistcloak Gully",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "World Championship Osaka 2024",
    "how": "World Championship competitor",
    "released": "2024-11",
@@ -202,6 +215,9 @@ const DATA = {
    "section": "T4",
    "name": "Warmonger's Diplomacy",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "World Championship Philadelphia 2025",
    "how": "World Championship competitor",
    "released": "2025-11",
@@ -215,6 +231,10 @@ const DATA = {
    "section": "T4",
    "name": "Outed",
    "hero": "Dorinthea",
+   "depicts": [
+    "Hero",
+    "Character"
+   ],
    "event": "World Championship Paris 2026",
    "how": "World Championship competitor",
    "released": "2026-11",
@@ -228,6 +248,9 @@ const DATA = {
    "section": "T4",
    "name": "Grandeur of Valahai",
    "hero": "",
+   "depicts": [
+    "Item"
+   ],
    "event": "Pro Tour Los Angeles 2024",
    "how": "Pro Tour competitor",
    "released": "2024-03",
@@ -241,6 +264,9 @@ const DATA = {
    "section": "T4",
    "name": "Blood of the Dracai",
    "hero": "",
+   "depicts": [
+    "Item"
+   ],
    "event": "Pro Tour Amsterdam 2024",
    "how": "Pro Tour competitor",
    "released": "2024-07",
@@ -254,6 +280,9 @@ const DATA = {
    "section": "T4",
    "name": "Plague Hive",
    "hero": "",
+   "depicts": [
+    "Item"
+   ],
    "event": "Pro Tour London 2025",
    "how": "Pro Tour competitor",
    "released": "2025-04",
@@ -267,6 +296,9 @@ const DATA = {
    "section": "T4",
    "name": "Light of Sol",
    "hero": "",
+   "depicts": [
+    "Item"
+   ],
    "event": "Pro Tour Singapore 2025",
    "how": "Pro Tour competitor",
    "released": "2025-07",
@@ -280,6 +312,9 @@ const DATA = {
    "section": "T4",
    "name": "Master Cog",
    "hero": "",
+   "depicts": [
+    "Item"
+   ],
    "event": "Pro Tour Yokohama 2026",
    "how": "Pro Tour competitor",
    "released": "2026-04",
@@ -293,6 +328,9 @@ const DATA = {
    "section": "T4",
    "name": "Will of Arcana",
    "hero": "",
+   "depicts": [
+    "Item"
+   ],
    "event": "Pro Tour Las Vegas 2026",
    "how": "Pro Tour competitor",
    "released": "2026-07",
@@ -306,6 +344,9 @@ const DATA = {
    "section": "T3",
    "name": "Stonewall Gauntlet",
    "hero": "",
+   "depicts": [
+    "Item"
+   ],
    "event": "National Championship 2024",
    "how": "National Championship top",
    "released": "2024-06",
@@ -319,6 +360,9 @@ const DATA = {
    "section": "T3",
    "name": "United We Stand",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "National Championship 2023",
    "how": "National Championship top",
    "released": "2023-08",
@@ -332,6 +376,9 @@ const DATA = {
    "section": "T3",
    "name": "Pulse of Candlehold",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "The Calling",
    "how": "Calling competitor",
    "released": "2021-10",
@@ -345,6 +392,9 @@ const DATA = {
    "section": "T3",
    "name": "Thaw",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "The Calling",
    "how": "Calling competitor",
    "released": "2022-07",
@@ -358,6 +408,9 @@ const DATA = {
    "section": "T3",
    "name": "Symbiosis Shot",
    "hero": "",
+   "depicts": [
+    "Weapon"
+   ],
    "event": "Battle Hardened",
    "how": "Battle Hardened Top 8",
    "released": "2023-10",
@@ -371,6 +424,9 @@ const DATA = {
    "section": "T3",
    "name": "Iris of Reality",
    "hero": "",
+   "depicts": [
+    "Item"
+   ],
    "event": "Battle Hardened",
    "how": "Battle Hardened Top 8",
    "released": "2024-01",
@@ -384,6 +440,9 @@ const DATA = {
    "section": "T3",
    "name": "Harmonized Kodachi",
    "hero": "",
+   "depicts": [
+    "Weapon"
+   ],
    "event": "Battle Hardened",
    "how": "Battle Hardened Top 8",
    "released": "2023-02",
@@ -397,6 +456,9 @@ const DATA = {
    "section": "T3",
    "name": "Star Fall",
    "hero": "",
+   "depicts": [
+    "Weapon"
+   ],
    "event": "Battle Hardened",
    "how": "Battle Hardened Top 8",
    "released": "2025-01",
@@ -410,6 +472,9 @@ const DATA = {
    "section": "T2",
    "name": "Suraya, Archangel of Endless Hope",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Skirmish Season 16",
    "how": "Skirmish 1st place",
    "released": "2026-11",
@@ -423,6 +488,9 @@ const DATA = {
    "section": "T2",
    "name": "Just a Nick",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Skirmish Season 9",
    "how": "Skirmish random prize",
    "released": "2024-08",
@@ -436,6 +504,9 @@ const DATA = {
    "section": "T2",
    "name": "Flicker Trick",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Skirmish Season 7",
    "how": "Skirmish Top 2",
    "released": "2023-07",
@@ -449,6 +520,9 @@ const DATA = {
    "section": "T2",
    "name": "Alluring Inducement",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Pro Quest Los Angeles",
    "how": "Pro Quest Top 2",
    "released": "2023-10",
@@ -462,6 +536,9 @@ const DATA = {
    "section": "T2",
    "name": "Blanch",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Pro Quest London",
    "how": "Pro Quest Top 2",
    "released": "2024-10",
@@ -475,6 +552,9 @@ const DATA = {
    "section": "T2",
    "name": "Ghost Protocol: Mainframe",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "Pro Quest Las Vegas",
    "how": "Pro Quest 1st place",
    "released": "2026-02",
@@ -488,6 +568,9 @@ const DATA = {
    "section": "T2",
    "name": "New Horizon",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Road to Nationals 2026",
    "how": "Road to Nationals Top 2",
    "released": "2026-01",
@@ -501,6 +584,9 @@ const DATA = {
    "section": "T2",
    "name": "Jarl Vetreiði",
    "hero": "Jarl Vetreiði",
+   "depicts": [
+    "Hero"
+   ],
    "event": "Pro Quest Singapore",
    "how": "Pro Quest Top 2",
    "released": "2025-04",
@@ -514,6 +600,9 @@ const DATA = {
    "section": "ST",
    "name": "Iyslander",
    "hero": "Iyslander",
+   "depicts": [
+    "Hero"
+   ],
    "event": "Armory Kit",
    "how": "",
    "released": "2022-02",
@@ -527,6 +616,9 @@ const DATA = {
    "section": "ST",
    "name": "Riptide, Lurker of the Deep",
    "hero": "Riptide",
+   "depicts": [
+    "Hero"
+   ],
    "event": "Armory Kit",
    "how": "",
    "released": "2023-05",
@@ -540,6 +632,9 @@ const DATA = {
    "section": "ST",
    "name": "Shitty Xmas Present",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Armory Kit",
    "how": "",
    "released": "2022-12",
@@ -553,6 +648,9 @@ const DATA = {
    "section": "WP",
    "name": "Arakni, Slipped Through the Cracks",
    "hero": "Arakni",
+   "depicts": [
+    "Hero"
+   ],
    "event": "The Hunted World Premiere",
    "how": "World Premiere competitor",
    "released": "2025-01",
@@ -566,6 +664,9 @@ const DATA = {
    "section": "WP",
    "name": "Super Slam key art",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Super Slam World Premiere",
    "how": "World Premiere competitor",
    "released": "2025-09",
@@ -579,6 +680,9 @@ const DATA = {
    "section": "WP",
    "name": "Omens of the Third Age",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Omens of the Third Age World Premiere",
    "how": "World Premiere competitor",
    "released": "2026-05",
@@ -592,6 +696,9 @@ const DATA = {
    "section": "WP",
    "name": "Treasure Island",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "High Seas World Premiere",
    "how": "World Premiere competitor",
    "released": "2025-05",
@@ -605,6 +712,9 @@ const DATA = {
    "section": "WP",
    "name": "Compendium of Rathe key art",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "Compendium of Rathe World Premiere",
    "how": "World Premiere competitor",
    "released": "2026-02",
@@ -618,6 +728,9 @@ const DATA = {
    "section": "WP",
    "name": "Outsiders: Pits Landscape",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "Outsiders pre-release",
    "how": "",
    "released": "2023-03",
@@ -631,6 +744,9 @@ const DATA = {
    "section": "WP",
    "name": "Bright Lights Key Breaker",
    "hero": "",
+   "depicts": [
+    "Character"
+   ],
    "event": "Bright Lights pre-release",
    "how": "",
    "released": "2023-09",
@@ -644,6 +760,9 @@ const DATA = {
    "section": "RE",
    "name": "Classic Battles: Rhinar vs Dorinthea",
    "hero": "Rhinar, Dorinthea",
+   "depicts": [
+    "Hero"
+   ],
    "event": "Classic Battles: Rhinar vs Dorinthea",
    "how": "Boxed set",
    "released": "2022-05",
@@ -657,6 +776,9 @@ const DATA = {
    "section": "RE",
    "name": "Round the Table: TCC x LSS",
    "hero": "",
+   "depicts": [
+    "Landscape"
+   ],
    "event": "Round the Table",
    "how": "Boxed set",
    "released": "2023-09",
@@ -670,7 +792,9 @@ const DATA = {
 // ---------------------------------------------------------------------------
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mats = DATA.mats, secs = DATA.sections;
-const state = {filter: 'all', q: '', sort: 'default'};
+const state = {filter: 'all', subj: 'any', q: '', sort: 'default'};
+const SUBJECTS = [['Hero', 'Heroes'], ['Character', 'Characters'], ['Weapon', 'Weapons'], ['Item', 'Items & equipment'], ['Landscape', 'Landscapes']];
+const SUBJ_TAG = {Character: 'Characters', Weapon: 'Weapon', Item: 'Item', Landscape: 'Landscape'};
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt = d => { const [y, mo] = String(d || '').split('-'); return mo ? `${MONTHS[+mo - 1]} ${y}` : (y || ''); };
 let shown = [];
@@ -678,13 +802,12 @@ if (CONTACT) { const c = document.getElementById('contact'); c.textContent = CON
 const avail = mats.filter(m => !m.sold);
 document.getElementById('foot').textContent = `${avail.reduce((a, m) => a + m.qty, 0)} playmats available. Photos show the actual mats for sale.`;
 
-const filters = [{id: 'all', label: 'All'}, ...secs.map(s => ({id: s.id, label: s.title.replace(/^Tier \d: /, m => m)})), {id: 'hero', label: 'Hero mats'}];
-const count = id => mats.filter(m => id === 'all' ? true : id === 'hero' ? m.hero : m.section === id).length;
-document.getElementById('chips').innerHTML = filters.filter(f => count(f.id)).map(f =>
-  `<button class="chip" data-f="${esc(f.id)}" aria-pressed="${f.id === 'all'}">${esc(f.label.split(':')[0])}<span class="n">${count(f.id)}</span></button>`).join('');
+const scount = id => mats.filter(m => id === 'any' || (m.depicts || []).includes(id)).length;
+document.getElementById('subj').innerHTML = [['any', 'All'], ...SUBJECTS].filter(([id]) => scount(id)).map(([id, label]) =>
+  `<button class="chip" data-s="${esc(id)}" aria-pressed="${id === 'any'}">${esc(label)}<span class="n">${scount(id)}</span></button>`).join('');
 
 function card(m, i) {
-  const tags = [fmt(m.released), m.hero ? `Hero: ${m.hero}` : ''].filter(Boolean);
+  const tags = [fmt(m.released), m.hero ? `Hero: ${m.hero}` : '', ...(m.depicts || []).filter(d => SUBJ_TAG[d]).map(d => SUBJ_TAG[d])].filter(Boolean);
   return `<article class="${m.sold ? 'sold' : ''}"><div class="card">
     <button data-i="${i}" aria-label="View photo of ${esc(m.name)}"><img loading="lazy" src="photos/thumbs/${esc(m.id)}.jpg" alt="${esc(m.name)} playmat">${m.qty > 1 ? `<span class="qty">×${m.qty}</span>` : ''}</button>
     <div class="body">
@@ -698,15 +821,16 @@ function card(m, i) {
 
 function render() {
   const q = state.q.trim().toLowerCase();
-  let list = mats.filter(m => state.filter === 'all' || (state.filter === 'hero' ? m.hero : m.section === state.filter))
-    .filter(m => !q || [m.name, m.hero, m.event, m.how, fmt(m.released)].join(' ').toLowerCase().includes(q));
+  let list = mats.filter(m => state.filter === 'all' || m.section === state.filter)
+    .filter(m => state.subj === 'any' || (m.depicts || []).includes(state.subj))
+    .filter(m => !q || [m.name, m.hero, m.event, m.how, fmt(m.released), ...(m.depicts || [])].join(' ').toLowerCase().includes(q));
   const [k, dir] = state.sort.split('-');
   // Default view: grouped by section, newest first within each section.
   const byDate = (a, b) => String(a.released).localeCompare(String(b.released));
   const cmp = (a, b) => k === 'default' ? -byDate(a, b) : (k === 'price' ? a.price - b.price : byDate(a, b)) * (dir === 'desc' ? -1 : 1);
   shown = [];
   const out = [];
-  if (state.sort === 'default' || state.filter !== 'all') {
+  if (state.sort === 'default' || state.filter !== 'all' || state.subj !== 'any') {
     for (const s of secs) {
       const g = list.filter(m => m.section === s.id).sort(cmp);
       if (!g.length) continue;
@@ -716,13 +840,13 @@ function render() {
     const g = list.slice().sort(cmp);
     if (g.length) out.push(`<section class="group"><div class="grid">${g.map(m => card(m, shown.push(m) - 1)).join('')}</div></section>`);
   }
-  document.getElementById('list').innerHTML = out.join('') || '<p class="empty">No playmats match that search.</p>';
+  document.getElementById('list').innerHTML = out.join('') || '<p class="empty">No playmats match those filters.</p>';
 }
 
-document.getElementById('chips').addEventListener('click', e => {
+document.getElementById('subj').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
-  state.filter = b.dataset.f;
-  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  state.subj = b.dataset.s;
+  document.querySelectorAll('#subj .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
   render(); window.scrollTo({top: document.querySelector('.bar').offsetTop, behavior: 'smooth'});
 });
 document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
