@@ -90,7 +90,7 @@ dialog::backdrop{background:rgba(8,6,5,.92)}
     <div class="tools">
       <input id="q" type="search" placeholder="Search name, hero, event" aria-label="Search playmats">
       <select id="sort" aria-label="Sort">
-        <option value="default">Sort: default</option>
+        <option value="default">Sort: by type, newest first</option>
         <option value="price-desc">Price: high to low</option>
         <option value="price-asc">Price: low to high</option>
         <option value="date-desc">Newest first</option>
@@ -701,7 +701,9 @@ function render() {
   let list = mats.filter(m => state.filter === 'all' || (state.filter === 'hero' ? m.hero : m.section === state.filter))
     .filter(m => !q || [m.name, m.hero, m.event, m.how, fmt(m.released)].join(' ').toLowerCase().includes(q));
   const [k, dir] = state.sort.split('-');
-  const cmp = (a, b) => k === 'default' ? 0 : (k === 'price' ? a.price - b.price : String(a.released).localeCompare(String(b.released))) * (dir === 'desc' ? -1 : 1);
+  // Default view: grouped by section, newest first within each section.
+  const byDate = (a, b) => String(a.released).localeCompare(String(b.released));
+  const cmp = (a, b) => k === 'default' ? -byDate(a, b) : (k === 'price' ? a.price - b.price : byDate(a, b)) * (dir === 'desc' ? -1 : 1);
   shown = [];
   const out = [];
   if (state.sort === 'default' || state.filter !== 'all') {
