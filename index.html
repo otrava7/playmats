@@ -38,8 +38,9 @@ h1 span{color:var(--gold)}
 .chip .n{opacity:.7;margin-left:4px}
 .chips .lbl{flex:0 0 auto;align-self:center;color:var(--muted);font-size:13px;margin-right:2px}
 .tools{display:flex;gap:8px;flex:1 1 300px;justify-content:flex-end}
+.tools select{flex:0 0 auto;max-width:55%}
 .tools input,.tools select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:16px Inter,sans-serif;min-height:40px}
-.tools input{flex:1;min-width:120px}
+.tools input{flex:1;min-width:0}
 .tools input:focus,.tools select:focus,.chip:focus-visible,.card button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 main{padding-bottom:64px}
 section.group{padding-top:28px}
@@ -102,9 +103,9 @@ html.noscroll{overflow:hidden}
   <div class="wrap">
     <div class="chips" id="subj" role="toolbar" aria-label="Filter by what the mat shows"></div>
     <div class="tools">
-      <input id="q" type="search" placeholder="Search name, hero, event" aria-label="Search playmats">
+      <input id="q" type="search" placeholder="Search" aria-label="Search playmats">
       <select id="sort" aria-label="Sort">
-        <option value="default">Sort: by type, newest first</option>
+        <option value="default">By type, newest</option>
         <option value="price-desc">Price: high to low</option>
         <option value="price-asc">Price: low to high</option>
         <option value="date-desc">Newest first</option>
@@ -818,6 +819,11 @@ document.getElementById('foot').textContent = `${avail.reduce((a, m) => a + m.qt
 
 const GROUP = {Weapon: ['Weapon', 'Equipment']};
 const has = (m, id) => (GROUP[id] || [id]).some(x => (m.depicts || []).includes(x));
+function toResults() {
+  const bar = document.querySelector('.bar'), list = document.getElementById('list');
+  const target = list.getBoundingClientRect().top + window.scrollY - bar.offsetHeight;
+  if (window.scrollY > target) window.scrollTo({top: target});
+}
 const scount = id => mats.filter(m => id === 'any' || has(m, id)).length;
 document.getElementById('subj').innerHTML = [['any', 'All'], ...SUBJECTS].filter(([id]) => scount(id)).map(([id, label]) =>
   `<button class="chip" data-s="${esc(id)}" aria-pressed="${id === 'any'}">${esc(label)}<span class="n">${scount(id)}</span></button>`).join('');
@@ -863,10 +869,10 @@ document.getElementById('subj').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   state.subj = b.dataset.s;
   document.querySelectorAll('#subj .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
-  render(); window.scrollTo({top: document.querySelector('.bar').offsetTop, behavior: 'smooth'});
+  render(); toResults();
 });
 document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
-document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; render(); toResults(); });
 
 const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
 let cur = 0;
