@@ -76,7 +76,7 @@ dialog::backdrop{background:rgba(8,6,5,.92)}
 .lb .nav{top:50%;transform:translateY(-50%)}
 .lb .prev{left:4px}
 .lb .next{right:4px}
-@media(hover:none) and (pointer:coarse){.lb .nav{display:none}}
+@media(hover:none) and (pointer:coarse){.lb .nav,.lb .count{display:none}}
 @media(max-width:600px){.tools{flex-basis:100%}.grid{gap:14px}.body{padding:12px 14px 14px}
 header{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:12px}
 h1{font-size:23px;margin-bottom:6px}
@@ -877,7 +877,7 @@ function open(i) {
   const full = new Image();
   full.onload = () => { if (shown[cur] === m) lbimg.src = full.src; };
   full.src = `photos/${m.id}.jpg`;
-  lbcap.innerHTML = `${esc(m.name)}${m.sold ? ' · Sold' : ' · €' + esc(m.price)}<small>${esc(m.event)} · ${cur + 1} / ${shown.length}</small>`;
+  lbcap.innerHTML = `${esc(m.name)}${m.sold ? ' · Sold' : ' · €' + esc(m.price)}<small>${esc(m.event)}<span class="count"> · ${cur + 1} / ${shown.length}</span></small>`;
   resetZoom();
   if (!lb.open) { document.documentElement.classList.add('noscroll'); lb.showModal(); }
 }
@@ -939,9 +939,7 @@ stage.addEventListener('touchend', e => {
     if (!g.moved) {                          // a tap: double-tap toggles zoom
       const now = Date.now();
       if (now - lastTap < 300) { z.s > 1 ? resetZoom() : zoomAt(px, py, 2.5); lastTap = 0; } else lastTap = now;
-    } else if (z.s === 1 && Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) {
-      open(cur + (dx < 0 ? 1 : -1));        // swipe only when not zoomed
-    }
+    }                                         // no swiping between photos on touch screens
   }
   if (z.s < 1.05) resetZoom();
   g = null;
