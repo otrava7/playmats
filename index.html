@@ -249,7 +249,7 @@ const DATA = {
    "name": "Grandeur of Valahai",
    "hero": "",
    "depicts": [
-    "Item"
+    "Gem"
    ],
    "event": "Pro Tour Los Angeles 2024",
    "how": "Pro Tour competitor",
@@ -265,7 +265,7 @@ const DATA = {
    "name": "Blood of the Dracai",
    "hero": "",
    "depicts": [
-    "Item"
+    "Gem"
    ],
    "event": "Pro Tour Amsterdam 2024",
    "how": "Pro Tour competitor",
@@ -281,7 +281,7 @@ const DATA = {
    "name": "Plague Hive",
    "hero": "",
    "depicts": [
-    "Item"
+    "Gem"
    ],
    "event": "Pro Tour London 2025",
    "how": "Pro Tour competitor",
@@ -297,7 +297,7 @@ const DATA = {
    "name": "Light of Sol",
    "hero": "",
    "depicts": [
-    "Item"
+    "Gem"
    ],
    "event": "Pro Tour Singapore 2025",
    "how": "Pro Tour competitor",
@@ -313,7 +313,7 @@ const DATA = {
    "name": "Master Cog",
    "hero": "",
    "depicts": [
-    "Item"
+    "Gem"
    ],
    "event": "Pro Tour Yokohama 2026",
    "how": "Pro Tour competitor",
@@ -329,7 +329,7 @@ const DATA = {
    "name": "Will of Arcana",
    "hero": "",
    "depicts": [
-    "Item"
+    "Gem"
    ],
    "event": "Pro Tour Las Vegas 2026",
    "how": "Pro Tour competitor",
@@ -344,9 +344,7 @@ const DATA = {
    "section": "T3",
    "name": "Stonewall Gauntlet",
    "hero": "",
-   "depicts": [
-    "Item"
-   ],
+   "depicts": [],
    "event": "National Championship 2024",
    "how": "National Championship top",
    "released": "2024-06",
@@ -424,9 +422,7 @@ const DATA = {
    "section": "T3",
    "name": "Iris of Reality",
    "hero": "",
-   "depicts": [
-    "Item"
-   ],
+   "depicts": [],
    "event": "Battle Hardened",
    "how": "Battle Hardened Top 8",
    "released": "2024-01",
@@ -759,9 +755,9 @@ const DATA = {
    "id": "2979",
    "section": "RE",
    "name": "Classic Battles: Rhinar vs Dorinthea",
-   "hero": "Rhinar, Dorinthea",
+   "hero": "",
    "depicts": [
-    "Hero"
+    "Character"
    ],
    "event": "Classic Battles: Rhinar vs Dorinthea",
    "how": "Boxed set",
@@ -793,8 +789,8 @@ const DATA = {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mats = DATA.mats, secs = DATA.sections;
 const state = {filter: 'all', subj: 'any', q: '', sort: 'default'};
-const SUBJECTS = [['Hero', 'Heroes'], ['Character', 'Characters'], ['Weapon', 'Weapons'], ['Item', 'Items & equipment'], ['Landscape', 'Landscapes']];
-const SUBJ_TAG = {Character: 'Characters', Weapon: 'Weapon', Item: 'Item', Landscape: 'Landscape'};
+const SUBJECTS = [['Hero', 'Heroes'], ['Character', 'Characters'], ['Weapon', 'Weapons'], ['Gem', 'Gems'], ['Landscape', 'Landscapes']];
+const SUBJ_TAG = {Character: 'Characters', Weapon: 'Weapon', Gem: 'Gem', Landscape: 'Landscape'};
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt = d => { const [y, mo] = String(d || '').split('-'); return mo ? `${MONTHS[+mo - 1]} ${y}` : (y || ''); };
 let shown = [];
