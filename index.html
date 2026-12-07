@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flesh and Blood Playmats for Sale</title>
+<meta name="description" content="Official Flesh and Blood playmats for sale: Pro Tour, World Championship, Calling, Battle Hardened, Skirmish and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a seller's showcase, calm and premium
+   IDEA a trading-card binder page: dark velvet ground, mats laid out like cards in sleeves
+   PICTURE the playmat photos themselves, large, in a responsive grid
+   COLOUR warm black ground, Flesh and Blood red #a3262a, gold #d4a94a, parchment text
+   TYPE Cinzel for headings (FaB-like engraved caps) + Inter for text
+   LAYOUT title and filters across the top, then section bands with card grids; one column on phones */
+:root{--bg:#14100e;--panel:#1d1714;--line:#33281f;--ink:#f3eadf;--muted:#b7a897;--red:#a3262a;--red2:#c23a3e;--gold:#d4a94a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:linear-gradient(180deg,#2a0d0e,var(--bg));border-bottom:1px solid var(--line);padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:22px}
+h1{font:700 clamp(28px,4.4vw,48px)/1.05 Cinzel,serif;letter-spacing:.01em;margin:0 0 8px}
+h1 span{color:var(--gold)}
+.lede{color:var(--muted);margin:0;max-width:62ch}
+.lede b{color:var(--ink);font-weight:600}
+.contact{margin-top:8px;color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,16,14,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 520px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible;flex-basis:100%}.tools{flex:0 1 560px;margin-left:auto}}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:38px;white-space:nowrap}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red2)}
+.chip .n{opacity:.7;margin-left:4px}
+.tools{display:flex;gap:8px;flex:1 1 300px;justify-content:flex-end}
+.tools input,.tools select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:16px Inter,sans-serif;min-height:40px}
+.tools input{flex:1;min-width:120px}
+.tools input:focus,.tools select:focus,.chip:focus-visible,.card button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding-bottom:64px}
+section.group{padding-top:28px}
+.ghead{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.ghead h2{font:700 clamp(19px,2.2vw,24px)/1.2 Cinzel,serif;margin:0;color:var(--gold)}
+.ghead small{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:#5a4632}
+.card button{all:unset;cursor:zoom-in;display:block;position:relative;aspect-ratio:4/3;background:#0d0a09}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.qty{position:absolute;top:10px;left:10px;background:var(--gold);color:#1a120c;font:700 13px Inter,sans-serif;border-radius:999px;padding:3px 9px}
+.sold .card button::after{content:"Sold";position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,8,7,.7);font:700 28px Cinzel,serif;color:var(--ink);letter-spacing:.1em}
+.body{padding:14px 16px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;flex:1}
+.name{font-weight:700;font-size:17px;line-height:1.25;margin:0}
+.price{font:700 22px/1 Inter,sans-serif;color:var(--gold);white-space:nowrap;align-self:start}
+.event{grid-column:1/-1;color:var(--ink);font-size:14px}
+.how{grid-column:1/-1;color:var(--muted);font-size:13px}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;border-radius:6px;padding:2px 8px;background:#2a211b;color:var(--muted);white-space:nowrap}
+.tag.hero{background:rgba(163,38,42,.25);color:#f0b9b9}
+.note{grid-column:1/-1;font-size:13px;color:var(--gold)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-top:20px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:var(--ink)}
+dialog::backdrop{background:rgba(8,6,5,.92)}
+.lb{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
+.lb img{width:100%;height:calc(100% - 64px);object-fit:contain}
+.lb p{margin:10px 0 0;text-align:center}
+.lb .x,.lb .nav{position:absolute;background:rgba(29,23,20,.85);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:max(12px,env(safe-area-inset-top,0px));right:12px}
+.lb .prev{left:12px;top:50%}
+.lb .next{right:12px;top:50%}
+@media(max-width:600px){.tools{flex-basis:100%}.grid{gap:14px}.body{padding:12px 14px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Flesh and Blood <span>playmats</span> for sale</h1>
+    <p class="lede">Official playmats from Pro Tours, World Championships, Callings, Battle Hardened, Skirmish and more. <b>Prices in euro</b>, for hand-off at events (Callings, Pro Tours). Open to reasonable offers and bundle deals.</p>
+    <p class="contact" id="contact" hidden></p>
+  </div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by type"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search name, hero, event" aria-label="Search playmats">
+      <select id="sort" aria-label="Sort">
+        <option value="default">Sort: default</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="date-desc">Newest first</option>
+        <option value="date-asc">Oldest first</option>
+      </select>
+    </div>
+  </div>
+</div>
+<main class="wrap" id="list"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="lb" aria-label="Playmat photo">
+  <div class="lb">
+    <button class="x" id="lbx" aria-label="Close">×</button>
+    <button class="nav prev" id="lbp" aria-label="Previous">‹</button>
+    <img id="lbimg" alt="">
+    <p id="lbcap"></p>
+    <button class="nav next" id="lbn" aria-label="Next">›</button>
+  </div>
+</dialog>
+<script>
+{
+// ---- Edit here -------------------------------------------------------------
+// CONTACT: how buyers reach you (shown under the intro). Leave "" to hide.
+const CONTACT = "Message me on Discord: otrava";
+// DATA: one entry per playmat. Set "sold": true to mark one as sold, change "price" to reprice,
+// "qty" is how many copies you have, "released" is YYYY-MM (or just YYYY if the month is unknown). Photos live in photos/<id>.jpg and photos/thumbs/<id>.jpg
+const DATA = {
+ "sections": [
+  {
+   "id": "T4",
+   "title": "Tier 4: Pro Tour & World Championship"
+  },
+  {
+   "id": "T3",
+   "title": "Tier 3: Nationals, Calling & Battle Hardened"
+  },
+  {
+   "id": "T2",
+   "title": "Tier 2: Skirmish, Pro Quest & Road to Nationals"
+  },
+  {
+   "id": "ST",
+   "title": "Armory Kits"
+  },
+  {
+   "id": "WP",
+   "title": "World Premieres & pre-releases"
+  },
+  {
+   "id": "RE",
+   "title": "Set & retail playmats"
+  }
+ ],
+ "mats": [
+  {
+   "id": "2994",
+   "section": "T4",
+   "name": "World of Rathe (map)",
+   "hero": "",
+   "event": "World Championship San Jose 2022",
+   "how": "World Championship competitor",
+   "released": "2022-11",
+   "note": "",
+   "price": 160,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2948",
+   "section": "T4",
+   "name": "Viserai",
+   "hero": "Viserai",
+   "event": "World Championship San Jose 2022",
+   "how": "Artist booth (Wisnu Tan)",
+   "released": "2022-11",
+   "note": "",
+   "price": 55,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2982",
+   "section": "T4",
+   "name": "Library of Solana",
+   "hero": "",
+   "event": "World Championship Barcelona 2023",
+   "how": "World Championship competitor",
+   "released": "2023-11",
+   "note": "",
+   "price": 80,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2953",
+   "section": "T4",
+   "name": "Mistcloak Gully",
+   "hero": "",
+   "event": "World Championship Osaka 2024",
+   "how": "World Championship competitor",
+   "released": "2024-11",
+   "note": "",
+   "price": 70,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2966",
+   "section": "T4",
+   "name": "Warmonger's Diplomacy",
+   "hero": "",
+   "event": "World Championship Philadelphia 2025",
+   "how": "World Championship competitor",
+   "released": "2025-11",
+   "note": "",
+   "price": 40,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2950",
+   "section": "T4",
+   "name": "Outed",
+   "hero": "Dorinthea",
+   "event": "World Championship Paris 2026",
+   "how": "World Championship competitor",
+   "released": "2026-11",
+   "note": "",
+   "price": 35,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2963",
+   "section": "T4",
+   "name": "Grandeur of Valahai",
+   "hero": "",
+   "event": "Pro Tour Los Angeles 2024",
+   "how": "Pro Tour competitor",
+   "released": "2024-03",
+   "note": "",
+   "price": 75,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2947",
+   "section": "T4",
+   "name": "Blood of the Dracai",
+   "hero": "",
+   "event": "Pro Tour Amsterdam 2024",
+   "how": "Pro Tour competitor",
+   "released": "2024-07",
+   "note": "",
+   "price": 45,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2968",
+   "section": "T4",
+   "name": "Plague Hive",
+   "hero": "",
+   "event": "Pro Tour London 2025",
+   "how": "Pro Tour competitor",
+   "released": "2025-04",
+   "note": "",
+   "price": 65,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2971",
+   "section": "T4",
+   "name": "Light of Sol",
+   "hero": "",
+   "event": "Pro Tour Singapore 2025",
+   "how": "Pro Tour competitor",
+   "released": "2025-07",
+   "note": "",
+   "price": 55,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2962",
+   "section": "T4",
+   "name": "Master Cog",
+   "hero": "",
+   "event": "Pro Tour Yokohama 2026",
+   "how": "Pro Tour competitor",
+   "released": "2026-04",
+   "note": "",
+   "price": 55,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2954",
+   "section": "T4",
+   "name": "Will of Arcana",
+   "hero": "",
+   "event": "Pro Tour Las Vegas 2026",
+   "how": "Pro Tour competitor",
+   "released": "2026-07",
+   "note": "",
+   "price": 55,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2972",
+   "section": "T3",
+   "name": "Stonewall Gauntlet",
+   "hero": "",
+   "event": "National Championship 2024",
+   "how": "National Championship top",
+   "released": "2024-06",
+   "note": "",
+   "price": 55,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2961",
+   "section": "T3",
+   "name": "United We Stand",
+   "hero": "",
+   "event": "National Championship 2023",
+   "how": "National Championship top",
+   "released": "2023-08",
+   "note": "",
+   "price": 30,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2969",
+   "section": "T3",
+   "name": "Pulse of Candlehold",
+   "hero": "",
+   "event": "The Calling",
+   "how": "Calling competitor",
+   "released": "2021-10",
+   "note": "",
+   "price": 25,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2985",
+   "section": "T3",
+   "name": "Thaw",
+   "hero": "",
+   "event": "The Calling",
+   "how": "Calling competitor",
+   "released": "2022-07",
+   "note": "",
+   "price": 15,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2949",
+   "section": "T3",
+   "name": "Symbiosis Shot",
+   "hero": "",
+   "event": "Battle Hardened",
+   "how": "Battle Hardened Top 8",
+   "released": "2023-10",
+   "note": "",
+   "price": 85,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2952",
+   "section": "T3",
+   "name": "Iris of Reality",
+   "hero": "",
+   "event": "Battle Hardened",
+   "how": "Battle Hardened Top 8",
+   "released": "2024-01",
+   "note": "",
+   "price": 65,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2964",
+   "section": "T3",
+   "name": "Harmonized Kodachi",
+   "hero": "",
+   "event": "Battle Hardened",
+   "how": "Battle Hardened Top 8",
+   "released": "2023-02",
+   "note": "",
+   "price": 120,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "3034",
+   "section": "T3",
+   "name": "Star Fall",
+   "hero": "",
+   "event": "Battle Hardened",
+   "how": "Battle Hardened Top 8",
+   "released": "2025-01",
+   "note": "",
+   "price": 60,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2997",
+   "section": "T2",
+   "name": "Suraya, Archangel of Endless Hope",
+   "hero": "",
+   "event": "Skirmish Season 16",
+   "how": "Skirmish 1st place",
+   "released": "2026-11",
+   "note": "",
+   "price": 90,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2978",
+   "section": "T2",
+   "name": "Just a Nick",
+   "hero": "",
+   "event": "Skirmish Season 9",
+   "how": "Skirmish random prize",
+   "released": "2024-08",
+   "note": "",
+   "price": 35,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2974",
+   "section": "T2",
+   "name": "Flicker Trick",
+   "hero": "",
+   "event": "Skirmish Season 7",
+   "how": "Skirmish Top 2",
+   "released": "2023-07",
+   "note": "",
+   "price": 10,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2986",
+   "section": "T2",
+   "name": "Alluring Inducement",
+   "hero": "",
+   "event": "Pro Quest Los Angeles",
+   "how": "Pro Quest Top 2",
+   "released": "2023-10",
+   "note": "",
+   "price": 35,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2980",
+   "section": "T2",
+   "name": "Blanch",
+   "hero": "",
+   "event": "Pro Quest London",
+   "how": "Pro Quest Top 2",
+   "released": "2024-10",
+   "note": "",
+   "price": 15,
+   "qty": 2,
+   "sold": false
+  },
+  {
+   "id": "2976",
+   "section": "T2",
+   "name": "Ghost Protocol: Mainframe",
+   "hero": "",
+   "event": "Pro Quest Las Vegas",
+   "how": "Pro Quest 1st place",
+   "released": "2026-02",
+   "note": "",
+   "price": 30,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2955",
+   "section": "T2",
+   "name": "New Horizon",
+   "hero": "",
+   "event": "Road to Nationals 2026",
+   "how": "Road to Nationals Top 2",
+   "released": "2026-01",
+   "note": "",
+   "price": 20,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2965",
+   "section": "T2",
+   "name": "Jarl Vetreiði",
+   "hero": "Jarl Vetreiði",
+   "event": "Pro Quest Singapore",
+   "how": "Pro Quest Top 2",
+   "released": "2025-04",
+   "note": "",
+   "price": 50,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2951",
+   "section": "ST",
+   "name": "Iyslander",
+   "hero": "Iyslander",
+   "event": "Armory Kit",
+   "how": "",
+   "released": "2022-02",
+   "note": "",
+   "price": 10,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2958",
+   "section": "ST",
+   "name": "Riptide, Lurker of the Deep",
+   "hero": "Riptide",
+   "event": "Armory Kit",
+   "how": "",
+   "released": "2023-05",
+   "note": "",
+   "price": 10,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2975",
+   "section": "ST",
+   "name": "Shitty Xmas Present",
+   "hero": "",
+   "event": "Armory Kit",
+   "how": "",
+   "released": "2022-12",
+   "note": "",
+   "price": 15,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2957",
+   "section": "WP",
+   "name": "Arakni, Slipped Through the Cracks",
+   "hero": "Arakni",
+   "event": "The Hunted World Premiere",
+   "how": "World Premiere competitor",
+   "released": "2025-01",
+   "note": "",
+   "price": 40,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2956",
+   "section": "WP",
+   "name": "Super Slam key art",
+   "hero": "",
+   "event": "Super Slam World Premiere",
+   "how": "World Premiere competitor",
+   "released": "2025-09",
+   "note": "",
+   "price": 25,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2959",
+   "section": "WP",
+   "name": "Omens of the Third Age",
+   "hero": "",
+   "event": "Omens of the Third Age World Premiere",
+   "how": "World Premiere competitor",
+   "released": "2026-05",
+   "note": "",
+   "price": 30,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2970",
+   "section": "WP",
+   "name": "Treasure Island",
+   "hero": "",
+   "event": "High Seas World Premiere",
+   "how": "World Premiere competitor",
+   "released": "2025-05",
+   "note": "",
+   "price": 30,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2960",
+   "section": "WP",
+   "name": "Compendium of Rathe key art",
+   "hero": "",
+   "event": "Compendium of Rathe World Premiere",
+   "how": "World Premiere competitor",
+   "released": "2026-02",
+   "note": "",
+   "price": 20,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2981",
+   "section": "WP",
+   "name": "Outsiders: Pits Landscape",
+   "hero": "",
+   "event": "Outsiders pre-release",
+   "how": "",
+   "released": "2023-03",
+   "note": "",
+   "price": 15,
+   "qty": 2,
+   "sold": false
+  },
+  {
+   "id": "2973",
+   "section": "WP",
+   "name": "Bright Lights Key Breaker",
+   "hero": "",
+   "event": "Bright Lights pre-release",
+   "how": "",
+   "released": "2023-09",
+   "note": "",
+   "price": 10,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2979",
+   "section": "RE",
+   "name": "Classic Battles: Rhinar vs Dorinthea",
+   "hero": "Rhinar, Dorinthea",
+   "event": "Classic Battles: Rhinar vs Dorinthea",
+   "how": "Boxed set",
+   "released": "2022-05",
+   "note": "",
+   "price": 15,
+   "qty": 1,
+   "sold": false
+  },
+  {
+   "id": "2977",
+   "section": "RE",
+   "name": "Round the Table: TCC x LSS",
+   "hero": "",
+   "event": "Round the Table",
+   "how": "Boxed set",
+   "released": "2023-09",
+   "note": "",
+   "price": 5,
+   "qty": 1,
+   "sold": false
+  }
+ ]
+};
+// ---------------------------------------------------------------------------
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mats = DATA.mats, secs = DATA.sections;
+const state = {filter: 'all', q: '', sort: 'default'};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = d => { const [y, mo] = String(d || '').split('-'); return mo ? `${MONTHS[+mo - 1]} ${y}` : (y || ''); };
+let shown = [];
+if (CONTACT) { const c = document.getElementById('contact'); c.textContent = CONTACT; c.hidden = false; }
+const avail = mats.filter(m => !m.sold);
+document.getElementById('foot').textContent = `${avail.reduce((a, m) => a + m.qty, 0)} playmats available. Photos show the actual mats for sale.`;
+
+const filters = [{id: 'all', label: 'All'}, ...secs.map(s => ({id: s.id, label: s.title.replace(/^Tier \d: /, m => m)})), {id: 'hero', label: 'Hero mats'}];
+const count = id => mats.filter(m => id === 'all' ? true : id === 'hero' ? m.hero : m.section === id).length;
+document.getElementById('chips').innerHTML = filters.filter(f => count(f.id)).map(f =>
+  `<button class="chip" data-f="${esc(f.id)}" aria-pressed="${f.id === 'all'}">${esc(f.label.split(':')[0])}<span class="n">${count(f.id)}</span></button>`).join('');
+
+function card(m, i) {
+  const tags = [fmt(m.released), m.hero ? `Hero: ${m.hero}` : ''].filter(Boolean);
+  return `<article class="${m.sold ? 'sold' : ''}"><div class="card">
+    <button data-i="${i}" aria-label="View photo of ${esc(m.name)}"><img loading="lazy" src="photos/thumbs/${esc(m.id)}.jpg" alt="${esc(m.name)} playmat">${m.qty > 1 ? `<span class="qty">×${m.qty}</span>` : ''}</button>
+    <div class="body">
+      <h3 class="name">${esc(m.name)}</h3><div class="price">${m.sold ? '' : '€' + esc(m.price)}</div>
+      <div class="event">${esc(m.event)}</div>
+      ${m.how ? `<div class="how">${esc(m.how)}</div>` : ''}
+      ${m.note ? `<div class="note">${esc(m.note)}</div>` : ''}
+      <div class="tags">${tags.map(t => `<span class="tag${t.startsWith('Hero') ? ' hero' : ''}">${esc(t)}</span>`).join('')}</div>
+    </div></div></article>`;
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  let list = mats.filter(m => state.filter === 'all' || (state.filter === 'hero' ? m.hero : m.section === state.filter))
+    .filter(m => !q || [m.name, m.hero, m.event, m.how, fmt(m.released)].join(' ').toLowerCase().includes(q));
+  const [k, dir] = state.sort.split('-');
+  const cmp = (a, b) => k === 'default' ? 0 : (k === 'price' ? a.price - b.price : String(a.released).localeCompare(String(b.released))) * (dir === 'desc' ? -1 : 1);
+  shown = [];
+  const out = [];
+  if (state.sort === 'default' || state.filter !== 'all') {
+    for (const s of secs) {
+      const g = list.filter(m => m.section === s.id).sort(cmp);
+      if (!g.length) continue;
+      out.push(`<section class="group"><div class="ghead"><h2>${esc(s.title)}</h2><small>${g.reduce((a, m) => a + m.qty, 0)}</small></div><div class="grid">${g.map(m => card(m, shown.push(m) - 1)).join('')}</div></section>`);
+    }
+  } else {
+    const g = list.slice().sort(cmp);
+    if (g.length) out.push(`<section class="group"><div class="grid">${g.map(m => card(m, shown.push(m) - 1)).join('')}</div></section>`);
+  }
+  document.getElementById('list').innerHTML = out.join('') || '<p class="empty">No playmats match that search.</p>';
+}
+
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  state.filter = b.dataset.f;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  render(); window.scrollTo({top: document.querySelector('.bar').offsetTop, behavior: 'smooth'});
+});
+document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+
+const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbcap = document.getElementById('lbcap');
+let cur = 0;
+function open(i) {
+  cur = (i + shown.length) % shown.length; const m = shown[cur];
+  // Show the already-loaded thumbnail straight away (never the previous photo), then swap in the full-size one.
+  lbimg.src = `photos/thumbs/${m.id}.jpg`; lbimg.alt = `${m.name} playmat`;
+  const full = new Image();
+  full.onload = () => { if (shown[cur] === m) lbimg.src = full.src; };
+  full.src = `photos/${m.id}.jpg`;
+  lbcap.textContent = `${m.name} · ${m.event}${m.sold ? ' · Sold' : ' · €' + m.price}`;
+  if (!lb.open) lb.showModal();
+}
+document.getElementById('list').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) open(+b.dataset.i); });
+document.getElementById('lbx').onclick = () => lb.close();
+document.getElementById('lbp').onclick = () => open(cur - 1);
+document.getElementById('lbn').onclick = () => open(cur + 1);
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb')) lb.close(); });
+document.addEventListener('keydown', e => { if (!lb.open) return; if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); });
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+lb.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) open(cur + (d < 0 ? 1 : -1)); tx = null; });
+render();
+}
+</script>
+</body>
+</html>
