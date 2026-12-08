@@ -947,6 +947,7 @@ stage.addEventListener('touchend', e => {
   if (!g || e.touches.length > 0) return;   // wait until every finger is lifted
   if (g.mode === 'one') {
     const [px, py] = local(e.changedTouches[0]), dx = px - g.sx, dy = py - g.sy;
+    if (!g.moved && !onPhoto(px, py)) { g = null; lastTap = 0; lb.close(); return; }   // tap on the dark sides: close
     if (!g.moved) {                          // a tap: double-tap toggles zoom
       const now = Date.now();
       if (now - lastTap < 300) { z.s > 1 ? resetZoom() : zoomAt(px, py, 2.5); lastTap = 0; } else lastTap = now;
