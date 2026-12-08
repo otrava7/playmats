@@ -74,7 +74,7 @@ dialog::backdrop{background:rgba(8,6,5,.92)}
 .lb p small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .lb .x,.lb .nav{position:absolute;z-index:2;background:rgba(29,23,20,.85);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer;display:grid;place-items:center}
 .lb .x{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px}
-.lb .nav{top:50%;transform:translateY(-50%)}
+.lb .nav{top:50%;transform:translateY(-50%);cursor:pointer}
 .lb .prev{left:4px}
 .lb .next{right:4px}
 @media(hover:none) and (pointer:coarse){.lb .nav,.lb .count{display:none}}
@@ -894,11 +894,11 @@ document.getElementById('lbp').onclick = () => open(cur - 1);
 document.getElementById('lbn').onclick = () => open(cur + 1);
 lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb')) lb.close(); });
 document.addEventListener('keydown', e => { if (!lb.open) return; if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); });
-// Photo zoom: pinch (or double-tap, or mouse wheel) zooms only the photo, never the page.
-// One finger drags the photo when zoomed in, and swipes to the next/previous photo when not.
+// Photo zoom: pinch or double-tap (touch), click or mouse wheel (desktop) zooms only the photo, never the page.
+// One finger, or the mouse, drags the photo when zoomed in.
 const stage = document.getElementById('stage');
-let z = {s: 1, x: 0, y: 0};
-function applyZoom() { lbimg.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`; }
+let z = {s: 1, x: 0, y: 0}, ms = null;
+function applyZoom() { lbimg.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`; cursor(); }
 function clampZoom() {
   const W = stage.clientWidth, H = stage.clientHeight;
   z.s = Math.min(5, Math.max(1, z.s));
@@ -952,9 +952,30 @@ stage.addEventListener('touchend', e => {
 });
 stage.addEventListener('wheel', e => {      // desktop: scroll wheel / trackpad pinch zooms the photo
   e.preventDefault();
-  const [px, py] = local(e); zoomAt(px, py, z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+  if (e.target.closest('button')) return;
+  const [px, py] = local(e); zoomAt(px, py, z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); cursor();
 }, {passive: false});
-stage.addEventListener('dblclick', e => { const [px, py] = local(e); z.s > 1 ? resetZoom() : zoomAt(px, py, 2.5); });
+// Mouse: click the photo to zoom in at that spot (click again to zoom out); drag to pan when zoomed.
+// The arrow buttons are ignored, so clicking them quickly never zooms.
+function cursor() { stage.style.cursor = ms && ms.moved ? 'grabbing' : z.s > 1 ? 'grab' : 'zoom-in'; }
+stage.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return;
+  e.preventDefault();
+  const [px, py] = local(e); ms = {sx: px, sy: py, x: z.x, y: z.y, moved: false};
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (!ms) return;
+  const [px, py] = local(e);
+  if (!ms.moved && Math.abs(px - ms.sx) + Math.abs(py - ms.sy) > 5) { ms.moved = true; cursor(); }
+  if (ms.moved && z.s > 1) { z.x = ms.x + px - ms.sx; z.y = ms.y + py - ms.sy; clampZoom(); applyZoom(); }
+});
+stage.addEventListener('pointerup', e => {
+  if (!ms) return;
+  if (!ms.moved) { const [px, py] = local(e); z.s > 1 ? resetZoom() : zoomAt(px, py, 2.5); }
+  ms = null; cursor();
+});
+stage.addEventListener('pointercancel', () => { ms = null; cursor(); });
 ['gesturestart', 'gesturechange'].forEach(ev => lb.addEventListener(ev, e => e.preventDefault()));  // iOS: no page zoom
 window.addEventListener('resize', () => { if (lb.open) resetZoom(); });
 render();
