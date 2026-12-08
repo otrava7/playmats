@@ -64,7 +64,7 @@ section.group{padding-top:28px}
 .tag.hero{background:rgba(163,38,42,.25);color:#f0b9b9}
 .note{grid-column:1/-1;font-size:13px;color:var(--gold)}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-top:20px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#list{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 dialog{position:fixed;inset:0;margin:0;border:0;padding:0;max-width:none;max-height:none;width:auto;height:auto;color:var(--ink);overflow:hidden;background:#080605}
 dialog::backdrop{background:#080605}
 .lb{position:relative;width:100%;height:100%}
@@ -117,7 +117,6 @@ html.noscroll body>:not(dialog){visibility:hidden}  /* nothing to glimpse behind
   </div>
 </div>
 <main class="wrap" id="list"></main>
-<footer><div class="wrap" id="foot"></div></footer>
 <dialog id="lb" aria-label="Playmat photo">
   <div class="lb">
     <button class="x" id="lbx" aria-label="Close">×</button>
@@ -816,8 +815,6 @@ const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
 const fmt = d => { const [y, mo] = String(d || '').split('-'); return mo ? `${MONTHS[+mo - 1]} ${y}` : (y || ''); };
 let shown = [];
 if (CONTACT) { const c = document.getElementById('contact'); c.textContent = CONTACT; c.hidden = false; }
-const avail = mats.filter(m => !m.sold);
-document.getElementById('foot').textContent = `${avail.reduce((a, m) => a + m.qty, 0)} playmats available. Photos show the actual mats for sale.`;
 
 const GROUP = {Weapon: ['Weapon', 'Equipment']};
 const has = (m, id) => (GROUP[id] || [id]).some(x => (m.depicts || []).includes(x));
