@@ -895,7 +895,7 @@ document.addEventListener('keydown', e => { if (!lb.open) return; if (e.key === 
 // Photo zoom: pinch or double-tap (touch), click or mouse wheel (desktop) zooms only the photo, never the page.
 // One finger, or the mouse, drags the photo when zoomed in.
 const stage = document.getElementById('stage');
-let z = {s: 1, x: 0, y: 0}, ms = null, hover = null;   // hover: last mouse position over the stage
+let z = {s: 1, x: 0, y: 0}, ms = null, hover = null, offDown = false;   // hover: last mouse position over the stage
 function applyZoom() { lbimg.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`; cursor(); }
 function clampZoom() {
   const W = stage.clientWidth, H = stage.clientHeight;
@@ -990,7 +990,7 @@ function cursor() {
 stage.addEventListener('pointerdown', e => {
   if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return;
   e.preventDefault();
-  const [px, py] = local(e); if (!onPhoto(px, py)) return; ms = {sx: px, sy: py, x: z.x, y: z.y, moved: false};
+  const [px, py] = local(e); if (!onPhoto(px, py)) { offDown = true; return; } ms = {sx: px, sy: py, x: z.x, y: z.y, moved: false};
   stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove', e => {
@@ -1001,11 +1001,12 @@ stage.addEventListener('pointermove', e => {
   if (ms.moved && z.s > 1) { z.x = ms.x + px - ms.sx; z.y = ms.y + py - ms.sy; clampZoom(); applyZoom(); }
 });
 stage.addEventListener('pointerup', e => {
+  if (offDown) { offDown = false; const [px, py] = local(e); if (!onPhoto(px, py)) lb.close(); return; }   // clicked the dark sides: close
   if (!ms) return;
   if (!ms.moved) { const [px, py] = local(e); z.s > 1 ? resetZoom() : zoomAt(px, py, 2.5); }
   ms = null; cursor();
 });
-stage.addEventListener('pointercancel', () => { ms = null; cursor(); });
+stage.addEventListener('pointercancel', () => { ms = null; offDown = false; cursor(); });
 stage.addEventListener('pointerleave', () => { hover = null; });
 ['gesturestart', 'gesturechange'].forEach(ev => lb.addEventListener(ev, e => e.preventDefault()));  // iOS: no page zoom
 window.addEventListener('resize', () => { if (lb.open) resetZoom(); });
