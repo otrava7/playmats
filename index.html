@@ -67,16 +67,16 @@ section.group{padding-top:28px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-top:20px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 dialog{position:fixed;inset:0;margin:0;border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100vh;height:100dvh;color:var(--ink);overflow:hidden}
 dialog::backdrop{background:rgba(8,6,5,.92)}
-.lb{position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 64px) 12px max(14px,env(safe-area-inset-bottom,0px))}
-.stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.lb{position:relative;width:100%;height:100%}
+.stage{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;-webkit-user-drag:none}
-.lb p{flex:0 0 auto;margin:12px 0 0;text-align:center;font-size:15px}
-.lb p small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.lb .x,.lb .nav{position:absolute;z-index:2;background:rgba(29,23,20,.85);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.lb p{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;padding:56px 16px max(16px,env(safe-area-inset-bottom,0px));text-align:center;font-size:16px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000,0 0 10px rgba(0,0,0,.8);background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.5) 55%,rgba(0,0,0,0));pointer-events:none}
+.lb p small{display:block;color:rgba(255,255,255,.85);font-size:13px;font-weight:400;margin-top:2px}
+.lb .x,.lb .nav{position:absolute;z-index:3;box-shadow:0 2px 10px rgba(0,0,0,.6);background:rgba(29,23,20,.85);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer;display:grid;place-items:center}
 .lb .x{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px}
 .lb .nav{top:50%;transform:translateY(-50%);cursor:pointer}
-.lb .prev{left:4px}
-.lb .next{right:4px}
+.lb .prev{left:12px}
+.lb .next{right:12px}
 @media(hover:none) and (pointer:coarse){.lb .nav,.lb .count{display:none}}
 @media(max-width:600px){.tools{flex-basis:100%}.grid{gap:14px}.body{padding:12px 14px 14px}
 header{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:12px}
@@ -892,12 +892,11 @@ document.getElementById('list').addEventListener('click', e => { const b = e.tar
 document.getElementById('lbx').onclick = () => lb.close();
 document.getElementById('lbp').onclick = () => open(cur - 1);
 document.getElementById('lbn').onclick = () => open(cur + 1);
-lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb')) lb.close(); });
 document.addEventListener('keydown', e => { if (!lb.open) return; if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); });
 // Photo zoom: pinch or double-tap (touch), click or mouse wheel (desktop) zooms only the photo, never the page.
 // One finger, or the mouse, drags the photo when zoomed in.
 const stage = document.getElementById('stage');
-let z = {s: 1, x: 0, y: 0}, ms = null;
+let z = {s: 1, x: 0, y: 0}, ms = null, hover = null;   // hover: last mouse position over the stage
 function applyZoom() { lbimg.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.s})`; cursor(); }
 function clampZoom() {
   const W = stage.clientWidth, H = stage.clientHeight;
@@ -908,6 +907,13 @@ function clampZoom() {
 function resetZoom() { z = {s: 1, x: 0, y: 0}; applyZoom(); }
 function zoomAt(px, py, s) {           // zoom to scale s, keeping point (px, py) of the stage still
   const k = s / z.s; z.x = px - (px - z.x) * k; z.y = py - (py - z.y) * k; z.s = s; clampZoom(); applyZoom();
+}
+// Where the photo actually is on screen (object-fit: contain leaves dark bars beside it).
+function onPhoto(px, py) {
+  const W = stage.clientWidth, H = stage.clientHeight, a = (lbimg.naturalWidth / lbimg.naturalHeight) || W / H;
+  let w = W, h = W / a; if (h > H) { h = H; w = H * a; }
+  const ox = (W - w) / 2, oy = (H - h) / 2;
+  return px >= z.x + ox * z.s && px <= z.x + (ox + w) * z.s && py >= z.y + oy * z.s && py <= z.y + (oy + h) * z.s;
 }
 const local = t => { const r = stage.getBoundingClientRect(); return [t.clientX - r.left, t.clientY - r.top]; };
 let g = null, lastTap = 0;
@@ -953,20 +959,23 @@ stage.addEventListener('touchend', e => {
 stage.addEventListener('wheel', e => {      // desktop: scroll wheel / trackpad pinch zooms the photo
   e.preventDefault();
   if (e.target.closest('button')) return;
-  const [px, py] = local(e); zoomAt(px, py, z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); cursor();
+  const [px, py] = local(e); if (!onPhoto(px, py)) return; zoomAt(px, py, z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); cursor();
 }, {passive: false});
 // Mouse: click the photo to zoom in at that spot (click again to zoom out); drag to pan when zoomed.
 // The arrow buttons are ignored, so clicking them quickly never zooms.
-function cursor() { stage.style.cursor = ms && ms.moved ? 'grabbing' : z.s > 1 ? 'grab' : 'zoom-in'; }
+function cursor() {
+  stage.style.cursor = ms && ms.moved ? 'grabbing' : !hover || !onPhoto(...hover) ? '' : z.s > 1 ? 'grab' : 'zoom-in';
+}
 stage.addEventListener('pointerdown', e => {
   if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return;
   e.preventDefault();
-  const [px, py] = local(e); ms = {sx: px, sy: py, x: z.x, y: z.y, moved: false};
+  const [px, py] = local(e); if (!onPhoto(px, py)) return; ms = {sx: px, sy: py, x: z.x, y: z.y, moved: false};
   stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove', e => {
-  if (!ms) return;
-  const [px, py] = local(e);
+  if (e.pointerType !== 'mouse') return;
+  const [px, py] = local(e); hover = [px, py];
+  if (!ms) return cursor();
   if (!ms.moved && Math.abs(px - ms.sx) + Math.abs(py - ms.sy) > 5) { ms.moved = true; cursor(); }
   if (ms.moved && z.s > 1) { z.x = ms.x + px - ms.sx; z.y = ms.y + py - ms.sy; clampZoom(); applyZoom(); }
 });
@@ -976,6 +985,7 @@ stage.addEventListener('pointerup', e => {
   ms = null; cursor();
 });
 stage.addEventListener('pointercancel', () => { ms = null; cursor(); });
+stage.addEventListener('pointerleave', () => { hover = null; });
 ['gesturestart', 'gesturechange'].forEach(ev => lb.addEventListener(ev, e => e.preventDefault()));  // iOS: no page zoom
 window.addEventListener('resize', () => { if (lb.open) resetZoom(); });
 render();
