@@ -955,11 +955,33 @@ stage.addEventListener('touchend', e => {
   if (z.s < 1.05) resetZoom();
   g = null;
 });
-stage.addEventListener('wheel', e => {      // desktop: scroll wheel / trackpad pinch zooms the photo
+// Desktop wheel events come from three things:
+//  - trackpad pinch (Chrome/Edge/Firefox send it as a wheel event with ctrlKey): smooth zoom that follows the fingers
+//  - trackpad two-finger scroll (small, often fractional deltas, may have deltaX): pans the zoomed photo
+//  - mouse wheel (line mode, or big whole-number vertical notches): zooms in steps
+stage.addEventListener('wheel', e => {
   e.preventDefault();
   if (e.target.closest('button')) return;
-  const [px, py] = local(e); if (!onPhoto(px, py)) return; zoomAt(px, py, z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); cursor();
+  const [px, py] = local(e);
+  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientHeight : 1;
+  const dx = e.deltaX * unit, dy = e.deltaY * unit;
+  if (e.ctrlKey) {                                     // pinch
+    if (z.s === 1 && !onPhoto(px, py)) return;
+    zoomAt(px, py, z.s * Math.exp(-dy * 0.01));
+  } else if (e.deltaMode !== 0 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY))) {   // mouse wheel
+    if (!onPhoto(px, py)) return;
+    zoomAt(px, py, z.s * (dy < 0 ? 1.15 : 1 / 1.15));
+  } else if (z.s > 1) {                                // two-finger scroll: pan
+    z.x -= dx; z.y -= dy; clampZoom(); applyZoom();
+  }
+  if (z.s < 1.02) resetZoom();
+  cursor();
 }, {passive: false});
+// Safari on Mac reports trackpad pinch as gesture events instead (iOS too, but there the touch handlers do the work).
+let gs = null;
+stage.addEventListener('gesturestart', e => { if (g) return; const [px, py] = local(e); if (z.s > 1 || onPhoto(px, py)) gs = {s: z.s}; });
+stage.addEventListener('gesturechange', e => { if (!gs || g) return; const [px, py] = local(e); zoomAt(px, py, gs.s * e.scale); cursor(); });
+stage.addEventListener('gestureend', () => { gs = null; if (z.s < 1.02) resetZoom(); cursor(); });
 // Mouse: click the photo to zoom in at that spot (click again to zoom out); drag to pan when zoomed.
 // The arrow buttons are ignored, so clicking them quickly never zooms.
 function cursor() {
