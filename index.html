@@ -809,14 +809,14 @@ const DATA = {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mats = DATA.mats, secs = DATA.sections;
 const state = {filter: 'all', subj: 'any', q: '', sort: 'default'};
-const SUBJECTS = [['Hero', 'Heroes'], ['Character', 'Characters'], ['Weapon', 'Weapons & equipment'], ['Gem', 'Gems'], ['Landscape', 'Landscapes']];
-const SUBJ_TAG = {Character: 'Characters', Weapon: 'Weapon', Equipment: 'Equipment', Gem: 'Gem', Landscape: 'Landscape'};
+const SUBJECTS = [['Hero', 'Heroes'], ['Character', 'Characters'], ['Gear', 'Gear'], ['Gem', 'Gems'], ['Landscape', 'Landscapes']];
+const SUBJ_TAG = {Character: 'Characters', Gear: 'Gear', Equipment: 'Equipment', Gem: 'Gem', Landscape: 'Landscape'};
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt = d => { const [y, mo] = String(d || '').split('-'); return mo ? `${MONTHS[+mo - 1]} ${y}` : (y || ''); };
 let shown = [];
 if (CONTACT) { const c = document.getElementById('contact'); c.textContent = CONTACT; c.hidden = false; }
 
-const GROUP = {Weapon: ['Weapon', 'Equipment']};
+const GROUP = {Gear: ['Weapon', 'Equipment']};
 const has = (m, id) => (GROUP[id] || [id]).some(x => (m.depicts || []).includes(x));
 function toResults() {
   const bar = document.querySelector('.bar'), list = document.getElementById('list');
